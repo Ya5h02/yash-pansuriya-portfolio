@@ -10,10 +10,13 @@ export const slugSchema = z
 
 export const safeUrlSchema = z
   .string()
-  .url()
+  .min(1)
   .refine(
-    (value) => value.startsWith("https://") || value.startsWith("http://"),
-    "URL must start with https:// or http://",
+    (value) =>
+      value.startsWith("https://") ||
+      value.startsWith("http://") ||
+      value.startsWith("/"),
+    "URL must start with https://, http://, or /",
   );
 
 export const publishStatusSchema = z.enum(["draft", "published"]);

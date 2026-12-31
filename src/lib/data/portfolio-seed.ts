@@ -14,8 +14,8 @@ export const portfolioSeedData: PortfolioSeedData = {
     pronouns: "He/Him",
     languages: ["Gujarati", "Hindi", "English"],
     openToOpportunities: true,
-    availabilityStatus: "Open to opportunities",
-    avatarUrl: null,
+    availabilityStatus: "Open to opportunities · Pan India",
+    avatarUrl: "/images/yash-pansuriya.jpg",
     status: "published",
   },
   hero: {
@@ -1095,11 +1095,19 @@ export const portfolioSeedData: PortfolioSeedData = {
   ],
   socialLinks: [
     {
+      slug: "github",
+      platform: "GitHub",
+      label: "GitHub",
+      url: "https://github.com/Ya5h02",
+      displayOrder: 1,
+      isPublished: true,
+    },
+    {
       slug: "linkedin",
       platform: "LinkedIn",
       label: "LinkedIn",
       url: "https://www.linkedin.com/in/yashpansuriya/",
-      displayOrder: 1,
+      displayOrder: 2,
       isPublished: true,
     },
   ],
