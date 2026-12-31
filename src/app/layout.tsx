@@ -1,10 +1,28 @@
 import type { Metadata } from "next";
+import { IBM_Plex_Mono, Space_Grotesk } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
+import { AmbientBackground } from "@/components/layout/ambient-background";
+import { Footer } from "@/components/layout/footer";
+import { Navbar } from "@/components/layout/navbar";
+import { portfolioSeedData } from "@/lib/data/portfolio-seed";
 import "./globals.css";
 
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-ibm-plex-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Yash Pansuriya | Software Development Engineer II",
-  description:
-    "Personal developer portfolio of Yash Pansuriya, Software Development Engineer II specializing in Full-Stack Development, Mobile Applications, Real-Time Systems, and AI Engineering.",
+  title: portfolioSeedData.seoSettings.metaTitle,
+  description: portfolioSeedData.seoSettings.metaDescription,
 };
 
 export default function RootLayout({
@@ -12,10 +30,29 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const { profile, socialLinks, websiteSettings } = portfolioSeedData;
+
   return (
-    <html lang="en" className="dark">
-      <body className="min-h-screen bg-[#060611] text-[#f4f6fb] antialiased">
-        {children}
+    <html
+      lang="en"
+      className={`dark ${GeistSans.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable}`}
+    >
+      <body className="relative min-h-screen bg-[#060611] text-[#f4f6fb] antialiased">
+        <a
+          href="#home"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-[#0b0d1e] focus:px-4 focus:py-2 focus:text-sm focus:text-cyan-300 focus:ring-2 focus:ring-cyan-400"
+        >
+          Skip to main content
+        </a>
+        <AmbientBackground />
+        <Navbar sectionVisibility={websiteSettings.sectionVisibility} />
+        <div className="relative z-10">{children}</div>
+        <Footer
+          name={profile.name}
+          location={profile.location}
+          email={profile.email}
+          socialLinks={socialLinks}
+        />
       </body>
     </html>
   );
