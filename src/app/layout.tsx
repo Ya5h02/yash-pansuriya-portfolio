@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { IBM_Plex_Mono, Space_Grotesk } from "next/font/google";
 import { GeistSans } from "geist/font/sans";
 import { AmbientBackground } from "@/components/layout/ambient-background";
+import { CursorGlow } from "@/components/layout/cursor-glow";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
+import { ScrollToTop } from "@/components/layout/scroll-to-top";
 import { portfolioSeedData } from "@/lib/data/portfolio-seed";
 import "./globals.css";
 
@@ -45,6 +47,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <AmbientBackground />
+        <CursorGlow />
         <Navbar sectionVisibility={websiteSettings.sectionVisibility} />
         <div className="relative z-10">{children}</div>
         <Footer
@@ -53,6 +56,7 @@ export default function RootLayout({
           email={profile.email}
           socialLinks={socialLinks}
         />
+        <ScrollToTop />
       </body>
     </html>
   );

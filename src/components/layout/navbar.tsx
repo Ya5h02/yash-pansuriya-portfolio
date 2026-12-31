@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { PUBLIC_NAV_SECTIONS } from "@/lib/constants/portfolio";
 import type { WebsiteSettings } from "@/lib/schemas/portfolio";
@@ -15,7 +16,16 @@ interface NavbarProps {
 export function Navbar({ sectionVisibility }: NavbarProps) {
   const pathname = usePathname();
   const isHomePage = pathname === "/";
+  const prefersReducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 200,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
   const [activeSection, setActiveSection] = useState<string>("home");
+  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -23,6 +33,15 @@ export function Navbar({ sectionVisibility }: NavbarProps) {
   const visibleSections = PUBLIC_NAV_SECTIONS.filter(
     (section) => sectionVisibility[section.id],
   );
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 24);
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   useEffect(() => {
     if (!isHomePage) {
@@ -80,8 +99,22 @@ export function Navbar({ sectionVisibility }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#060611]/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <header
+      className={`sticky top-0 z-40 transition-all duration-300 ${
+        isScrolled
+          ? "border-b border-white/10 bg-[#060611]/90 backdrop-blur-xl"
+          : "border-b border-transparent bg-transparent"
+      }`}
+    >
+      {!prefersReducedMotion ? (
+        <motion.div
+          aria-hidden="true"
+          style={{ scaleX }}
+          className="fixed top-0 right-0 left-0 z-50 h-0.5 origin-left bg-gradient-to-r from-cyan-400 via-violet-400 to-cyan-300"
+        />
+      ) : null}
+
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:h-20 lg:px-8">
         <Link
           href={isHomePage ? "#home" : "/"}
           className="inline-flex min-h-[44px] items-center gap-3 rounded-md px-1 text-sm font-medium text-white transition-colors hover:text-cyan-300"
@@ -93,8 +126,8 @@ export function Navbar({ sectionVisibility }: NavbarProps) {
           </span>
         </Link>
 
-        <nav aria-label="Primary navigation" className="hidden md:block">
-          <ul className="flex items-center gap-1 lg:gap-2">
+        <nav aria-label="Primary navigation" className="hidden lg:block">
+          <ul className="flex items-center gap-1 xl:gap-2">
             {visibleSections.map((section) => {
               const isActive = activeSection === section.id;
               const href = isHomePage ? section.href : `/${section.href}`;
@@ -104,7 +137,7 @@ export function Navbar({ sectionVisibility }: NavbarProps) {
                     href={href}
                     onClick={() => setActiveSection(section.id)}
                     aria-current={isActive ? "page" : undefined}
-                    className={`relative inline-flex min-h-[44px] items-center px-3 text-sm transition-colors ${
+                    className={`relative inline-flex min-h-[44px] items-center px-3 font-mono text-xs tracking-wide transition-colors ${
                       isActive
                         ? "font-medium text-cyan-300"
                         : "text-slate-300 hover:text-white"
@@ -112,9 +145,15 @@ export function Navbar({ sectionVisibility }: NavbarProps) {
                   >
                     <span>{section.label}</span>
                     {isActive ? (
-                      <span
+                      <motion.span
+                        layoutId="nav-active-underline"
                         aria-hidden="true"
-                        className="absolute right-3 bottom-1.5 left-3 h-0.5 rounded-full bg-cyan-400"
+                        transition={{
+                          type: "spring",
+                          stiffness: 380,
+                          damping: 32,
+                        }}
+                        className="absolute right-3 bottom-2 left-3 h-0.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.65)]"
                       />
                     ) : null}
                   </Link>
@@ -124,17 +163,28 @@ export function Navbar({ sectionVisibility }: NavbarProps) {
           </ul>
         </nav>
 
-        <button
-          ref={menuButtonRef}
-          type="button"
-          onClick={() => setIsMobileMenuOpen(true)}
-          aria-expanded={isMobileMenuOpen}
-          aria-controls="mobile-navigation-drawer"
-          aria-label="Open navigation menu"
-          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-white/10 bg-[#0b0d1e] text-slate-200 transition-colors hover:border-cyan-400/50 hover:text-cyan-300 md:hidden"
-        >
-          <Menu className="h-5 w-5" aria-hidden="true" />
-        </button>
+        <div className="flex items-center gap-3">
+          {sectionVisibility.contact ? (
+            <Link
+              href={isHomePage ? "#contact" : "/#contact"}
+              className="cyber-chamfer hidden min-h-[40px] items-center border border-cyan-400/40 bg-cyan-400/10 px-4 py-1.5 font-mono text-xs font-medium text-cyan-200 transition-all hover:border-cyan-300 hover:bg-cyan-400/20 lg:inline-flex"
+            >
+              Connect
+            </Link>
+          ) : null}
+
+          <button
+            ref={menuButtonRef}
+            type="button"
+            onClick={() => setIsMobileMenuOpen(true)}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-navigation-drawer"
+            aria-label="Open navigation menu"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-white/10 bg-[#0b0d1e] text-slate-200 transition-colors hover:border-cyan-400/50 hover:text-cyan-300 lg:hidden"
+          >
+            <Menu className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
       </div>
 
       {isMobileMenuOpen ? (
@@ -143,7 +193,7 @@ export function Navbar({ sectionVisibility }: NavbarProps) {
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
-          className="fixed inset-0 z-50 flex flex-col bg-[#060611]/98 px-6 py-5 backdrop-blur-lg md:hidden"
+          className="fixed inset-0 z-50 flex flex-col bg-[#060611]/98 px-6 py-5 backdrop-blur-lg lg:hidden"
         >
           <div className="flex items-center justify-between border-b border-white/10 pb-4">
             <div className="flex items-center gap-3">
