@@ -6,7 +6,7 @@ import { CursorGlow } from "@/components/layout/cursor-glow";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { ScrollToTop } from "@/components/layout/scroll-to-top";
-import { portfolioSeedData } from "@/lib/data/portfolio-seed";
+import { getPublicPortfolioData } from "@/lib/services/portfolio-service";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -22,17 +22,20 @@ const ibmPlexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: portfolioSeedData.seoSettings.metaTitle,
-  description: portfolioSeedData.seoSettings.metaDescription,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { seoSettings } = await getPublicPortfolioData();
+  return {
+    title: seoSettings.metaTitle,
+    description: seoSettings.metaDescription,
+  };
+}
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const { profile, socialLinks, websiteSettings } = portfolioSeedData;
+  const { profile, socialLinks, websiteSettings } = await getPublicPortfolioData();
 
   return (
     <html

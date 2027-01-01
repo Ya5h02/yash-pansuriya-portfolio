@@ -16,9 +16,9 @@ import { HeroOrbitalStage } from "@/components/portfolio/hero-orbital-stage";
 import { ProjectsSection } from "@/components/portfolio/projects-section";
 import { RoleRotator } from "@/components/portfolio/role-rotator";
 import { TechnologiesSection } from "@/components/portfolio/technologies-section";
-import { portfolioSeedData } from "@/lib/data/portfolio-seed";
+import { getPublicPortfolioData } from "@/lib/services/portfolio-service";
 
-export default function HomePage() {
+export default async function HomePage() {
   const {
     profile,
     hero,
@@ -30,7 +30,7 @@ export default function HomePage() {
     projects,
     socialLinks,
     websiteSettings,
-  } = portfolioSeedData;
+  } = await getPublicPortfolioData();
 
   const visibility = websiteSettings.sectionVisibility;
   const publishedCategoriesCount = technologyCategories.filter(

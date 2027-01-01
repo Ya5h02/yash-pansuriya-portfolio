@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, Briefcase, ExternalLink } from "lucide-react";
 import { ProjectSchematic } from "@/components/portfolio/project-schematic";
 import { portfolioSeedData } from "@/lib/data/portfolio-seed";
+import { getPublicProjectBySlug } from "@/lib/services/portfolio-service";
 
 interface ProjectDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -20,9 +21,7 @@ export async function generateMetadata({
   params,
 }: ProjectDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const project = portfolioSeedData.projects.find(
-    (item) => item.slug === slug && item.status === "published",
-  );
+  const { project } = await getPublicProjectBySlug(slug);
 
   if (!project) {
     return {
@@ -38,17 +37,11 @@ export async function generateMetadata({
 
 export default async function ProjectDetailPage({ params }: ProjectDetailPageProps) {
   const { slug } = await params;
-  const project = portfolioSeedData.projects.find(
-    (item) => item.slug === slug && item.status === "published",
-  );
+  const { project, employer } = await getPublicProjectBySlug(slug);
 
   if (!project) {
     notFound();
   }
-
-  const employer = portfolioSeedData.experiences.find(
-    (exp) => exp.slug === project.employerSlug,
-  );
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
