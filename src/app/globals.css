@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+:root {
+  --bg-ink: #060611;
+  --bg-navy: #0b0d1e;
+  --bg-elevated: #11142b;
+  --text-primary: #f4f6fb;
+  --text-secondary: #a5b0c8;
+  --text-muted: #727e99;
+  --accent-cyan: #22d3ee;
+  --accent-violet: #8b5cf6;
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-accent: rgba(34, 211, 238, 0.32);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  background-color: var(--bg-ink);
+  color: var(--text-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg-ink);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Thin custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060611;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(34, 211, 238, 0.4);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.75);
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+::selection {
+  background-color: rgba(34, 211, 238, 0.22);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+.cyber-chamfer {
+  clip-path: polygon(
+    10px 0,
+    100% 0,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0 100%,
+    0 10px
+  );
+}
+
+@keyframes tech-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes orbit-cw {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-ccw {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes gradient-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-tech-marquee {
+  animation: tech-marquee 34s linear infinite;
+}
+
+.animate-orbit-cw {
+  animation: orbit-cw 34s linear infinite;
+}
+
+.animate-orbit-ccw {
+  animation: orbit-ccw 24s linear infinite;
+}
+
+.animate-gradient-flow {
+  background-size: 200% auto;
+  animation: gradient-flow 4s ease-in-out infinite;
+}
+
+.group\/marquee:hover .animate-tech-marquee,
+.group\/marquee:focus-within .animate-tech-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tech-marquee,
+  .animate-orbit-cw,
+  .animate-orbit-ccw,
+  .animate-gradient-flow {
+    animation: none;
+  }
+}
