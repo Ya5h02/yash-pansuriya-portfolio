@@ -908,7 +908,17 @@ export const portfolioSeedData: PortfolioSeedData = {
       displayOrder: 1,
       liveUrl: null,
       repoUrl: null,
-      media: [],
+      media: [
+        {
+          id: "event-management-cover",
+          storagePath: "public/images/projects/event-management-platform.jpg",
+          publicUrl: "/images/projects/event-management-platform.jpg",
+          altText: "Event Management Platform UI mockup showing QR check-in and live Q&A",
+          caption: null,
+          displayOrder: 1,
+          isCover: true,
+        },
+      ],
       status: "published",
     },
     {
@@ -947,7 +957,18 @@ export const portfolioSeedData: PortfolioSeedData = {
       displayOrder: 2,
       liveUrl: null,
       repoUrl: null,
-      media: [],
+      media: [
+        {
+          id: "industrial-ai-cover",
+          storagePath: "public/images/projects/industrial-ai-workflow-automation.jpg",
+          publicUrl: "/images/projects/industrial-ai-workflow-automation.jpg",
+          altText:
+            "Industrial AI Workflow Automation UI mockup showing LangChain agent and Langfuse traces",
+          caption: null,
+          displayOrder: 1,
+          isCover: true,
+        },
+      ],
       status: "published",
     },
     {
@@ -982,9 +1003,20 @@ export const portfolioSeedData: PortfolioSeedData = {
       isFeatured: true,
       featuredOrder: 3,
       displayOrder: 3,
-      liveUrl: null,
+      liveUrl: "https://play.google.com/store/apps/details?id=com.elevate.crmus",
       repoUrl: null,
-      media: [],
+      media: [
+        {
+          id: "elevate-1crm-cover",
+          storagePath: "public/images/projects/elevate-1crm.jpg",
+          publicUrl: "/images/projects/elevate-1crm.jpg",
+          altText:
+            "Elevate 1CRM mobile app mockup showing shift discovery and GPS check-in",
+          caption: null,
+          displayOrder: 1,
+          isCover: true,
+        },
+      ],
       status: "published",
     },
     {
@@ -1020,7 +1052,18 @@ export const portfolioSeedData: PortfolioSeedData = {
       displayOrder: 4,
       liveUrl: null,
       repoUrl: null,
-      media: [],
+      media: [
+        {
+          id: "dishiv-cover",
+          storagePath:
+            "public/images/projects/dishiv-custom-shopify-e-commerce-platform.jpg",
+          publicUrl: "/images/projects/dishiv-custom-shopify-e-commerce-platform.jpg",
+          altText: "Dishiv custom Shopify storefront UI mockup for men's ethnic wear",
+          caption: null,
+          displayOrder: 1,
+          isCover: true,
+        },
+      ],
       status: "published",
     },
     {
@@ -1053,9 +1096,20 @@ export const portfolioSeedData: PortfolioSeedData = {
       isFeatured: false,
       featuredOrder: null,
       displayOrder: 5,
-      liveUrl: null,
+      liveUrl: "https://apps.apple.com/in/app/jukebox-live/id1612171410",
       repoUrl: null,
-      media: [],
+      media: [
+        {
+          id: "jukebox-live-cover",
+          storagePath: "public/images/projects/jukebox-live.jpg",
+          publicUrl: "/images/projects/jukebox-live.jpg",
+          altText:
+            "Jukebox Live mobile app mockup showing band discovery and song requests",
+          caption: null,
+          displayOrder: 1,
+          isCover: true,
+        },
+      ],
       status: "published",
     },
     {
@@ -1087,9 +1141,19 @@ export const portfolioSeedData: PortfolioSeedData = {
       isFeatured: false,
       featuredOrder: null,
       displayOrder: 6,
-      liveUrl: null,
+      liveUrl: "https://apps.apple.com/in/app/trainerplan/id1437097136",
       repoUrl: null,
-      media: [],
+      media: [
+        {
+          id: "trainerplan-cover",
+          storagePath: "public/images/projects/trainerplan.jpg",
+          publicUrl: "/images/projects/trainerplan.jpg",
+          altText: "TrainerPlan mobile app mockup showing zone-based workout editor",
+          caption: null,
+          displayOrder: 1,
+          isCover: true,
+        },
+      ],
       status: "published",
     },
   ],

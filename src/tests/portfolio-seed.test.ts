@@ -61,8 +61,12 @@ describe("portfolioSeedData", () => {
     expect(portfolioSeedData.profile.phone).toBeNull();
     expect(portfolioSeedData.profile.avatarUrl).toBe("/images/yash-pansuriya.jpg");
     for (const project of portfolioSeedData.projects) {
-      expect(project.liveUrl).toBeNull();
       expect(project.repoUrl).toBeNull();
+      if (project.employerSlug === "codewinglet-private-limited") {
+        expect(project.liveUrl).toBeNull();
+      } else {
+        expect(project.liveUrl).toBeTruthy();
+      }
     }
   });
 });
