@@ -23,10 +23,40 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { seoSettings } = await getPublicPortfolioData();
+  const { seoSettings, profile } = await getPublicPortfolioData();
+  const baseUrl =
+    seoSettings.canonicalUrl ||
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    "http://localhost:3000";
+
+  const ogImages = seoSettings.ogImageUrl
+    ? [{ url: seoSettings.ogImageUrl }]
+    : profile.avatarUrl
+      ? [{ url: profile.avatarUrl }]
+      : undefined;
+
   return {
+    metadataBase: new URL(baseUrl),
     title: seoSettings.metaTitle,
     description: seoSettings.metaDescription,
+    keywords: seoSettings.keywords,
+    alternates: {
+      canonical: "/",
+    },
+    openGraph: {
+      type: "website",
+      title: seoSettings.metaTitle,
+      description: seoSettings.metaDescription,
+      url: "/",
+      siteName: profile.name,
+      images: ogImages,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seoSettings.metaTitle,
+      description: seoSettings.metaDescription,
+      images: ogImages,
+    },
   };
 }
 

@@ -37,8 +37,34 @@ export default async function HomePage() {
     (c) => c.isPublished,
   ).length;
 
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
+  const personJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: profile.name,
+    jobTitle: profile.title,
+    url: siteUrl,
+    email: `mailto:${profile.email}`,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: profile.location,
+    },
+    sameAs: socialLinks.filter((link) => link.isPublished).map((link) => link.url),
+    alumniOf: education
+      .filter((edu) => edu.isPublished)
+      .map((edu) => ({
+        "@type": "CollegeOrUniversity",
+        name: edu.university,
+      })),
+  };
+
   return (
     <main className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+      />
       {visibility.home ? (
         <section
           id="home"
