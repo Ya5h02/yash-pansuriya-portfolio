@@ -1,5 +1,7 @@
 # Yash Pansuriya | Developer Portfolio
 
+**Live Website:** [yash-pansuriya-portfolio.vercel.app](https://yash-pansuriya-portfolio.vercel.app)
+
 A full-stack, animated personal developer portfolio built with **Next.js App Router**, **TypeScript**, **Tailwind CSS**, **Motion**, and **Supabase**. Includes a public showcase with case study pages and an owner-protected `/admin` dashboard for managing all content without redeployment.
 
 ## Key Features
