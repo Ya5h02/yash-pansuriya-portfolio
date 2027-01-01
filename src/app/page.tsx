@@ -1,12 +1,5 @@
 import Link from "next/link";
-import {
-  ArrowDownRight,
-  ExternalLink,
-  Github,
-  Linkedin,
-  Mail,
-  MapPin,
-} from "lucide-react";
+import { ExternalLink, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { StaggerContainer, StaggerItem } from "@/components/motion/reveal";
 import { AboutSection } from "@/components/portfolio/about-section";
 import { ContactSection } from "@/components/portfolio/contact-section";
@@ -110,16 +103,8 @@ export default async function HomePage() {
 
               <StaggerItem className="mt-7 flex flex-wrap items-center gap-3">
                 <Link
-                  href="#projects"
-                  className="cyber-chamfer inline-flex min-h-[44px] items-center gap-2 bg-gradient-to-r from-cyan-400 to-violet-500 px-6 py-2.5 font-mono text-xs font-semibold tracking-wider text-[#060611] uppercase transition-all duration-200 hover:brightness-110 sm:text-sm"
-                >
-                  <span>{hero.primaryCtaLabel}</span>
-                  <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-
-                <Link
                   href="#contact"
-                  className="cyber-chamfer inline-flex min-h-[44px] items-center gap-2 border border-cyan-400/35 bg-[#0b0d1e]/90 px-5 py-2.5 font-mono text-xs font-medium tracking-wider text-cyan-200 uppercase transition-colors hover:border-cyan-300 hover:bg-cyan-400/10 sm:text-sm"
+                  className="cyber-chamfer inline-flex min-h-[44px] items-center gap-2 bg-gradient-to-r from-cyan-400 to-violet-500 px-6 py-2.5 font-mono text-xs font-semibold tracking-wider text-[#060611] uppercase transition-all duration-200 hover:brightness-110 sm:text-sm"
                 >
                   <Mail className="h-4 w-4" aria-hidden="true" />
                   <span>{hero.secondaryCtaLabel}</span>
@@ -130,7 +115,7 @@ export default async function HomePage() {
                     href={websiteSettings.activeResumeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center rounded-lg border border-white/15 px-4 py-2.5 font-mono text-xs font-medium tracking-wider text-slate-300 uppercase transition-colors hover:border-white/30 hover:text-white"
+                    className="cyber-chamfer inline-flex min-h-[44px] items-center rounded-lg border border-cyan-400/35 bg-[#0b0d1e]/90 px-5 py-2.5 font-mono text-xs font-medium tracking-wider text-cyan-200 uppercase transition-colors hover:border-cyan-300 hover:bg-cyan-400/10 sm:text-sm"
                   >
                     {hero.resumeCtaLabel}
                   </a>

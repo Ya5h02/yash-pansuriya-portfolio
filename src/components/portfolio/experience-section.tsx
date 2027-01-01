@@ -27,7 +27,7 @@ export function ExperienceSection({ experiences, projects }: ExperienceSectionPr
           description="Roles, technical contributions, and the production platforms delivered at each company."
         />
 
-        <div className="relative mx-auto mt-12 max-w-4xl space-y-10 pl-6 before:absolute before:top-2 before:bottom-2 before:left-2 before:w-px before:bg-gradient-to-b before:from-cyan-400/60 before:via-violet-400/40 before:to-transparent sm:pl-8">
+        <div className="relative mx-auto mt-12 max-w-4xl space-y-10 pl-8 before:absolute before:top-7 before:bottom-7 before:left-[7.5px] before:w-px before:bg-gradient-to-b before:from-cyan-400/70 before:via-violet-400/45 before:to-transparent sm:pl-10">
           {publishedExperiences.map((experience) => {
             const roleProjects = publishedProjects.filter(
               (project) => project.employerSlug === experience.slug,
